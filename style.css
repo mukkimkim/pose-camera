@@ -1,0 +1,31 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #000; color: #fff; font-family: -apple-system, sans-serif; -webkit-user-select: none; user-select: none; }
+.screen { height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 12px); }
+[hidden] { display: none !important; }
+header, footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+button, .add { font: inherit; font-size: 15px; color: #fff; background: #222; border: 0; border-radius: 10px; min-height: 44px; padding: 0 14px; }
+button:disabled { opacity: .4; }
+.stage-wrap { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; overflow: hidden; background: #111;
+  width: min(100cqw, 75cqh); height: min(100cqh, 133.333cqw); }
+#video, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#video { object-fit: cover; }
+#overlay { object-fit: contain; pointer-events: none; }
+.mirrored { transform: scaleX(-1); }
+#count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 140px; font-weight: 700; text-shadow: 0 0 12px #000; }
+#error { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.opacity { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.opacity input { flex: 1; height: 32px; }
+footer > * { flex: 1; }
+#openList { flex: 1; padding: 0 4px; font-size: 14px; }
+#shutter { flex: 0 0 76px; height: 76px; border-radius: 50%; padding: 0; background: #fff; border: 5px solid #000; outline: 3px solid #fff; margin: 0 16px; }
+.add { display: flex; align-items: center; justify-content: center; min-height: 52px; background: #ffd60a; color: #000; font-weight: 700; position: relative; }
+.add input { position: absolute; inset: 0; opacity: 0; width: 100%; }
+.note { font-size: 13px; color: #aaa; text-align: center; }
+#grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+#grid button { position: relative; padding: 0; aspect-ratio: 3 / 4; overflow: hidden; }
+#grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#grid .del { position: absolute; left: 0; right: 0; bottom: 0; background: #c00; padding: 8px; }
+#shot { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
