@@ -10,25 +10,32 @@
 <title>ポーズカメラ</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="camera" class="screen">
   <header>
     <button id="timer">タイマー なし</button>
-    <button id="mirror" disabled>お手本を反転</button>
+    <button id="gridToggle" aria-pressed="false">グリッド オフ</button>
+    <button id="ratio">3:4</button>
     <button id="flip">カメラ切替</button>
   </header>
   <div class="stage-wrap">
     <div id="stage">
       <video id="video" autoplay playsinline muted></video>
-      <img id="overlay" alt="" hidden>
+      <img id="overlay" alt="" hidden draggable="false">
+      <div id="lines" hidden></div>
       <div id="count" hidden></div>
       <div id="error" hidden>
         <p id="errorText"></p>
         <button id="retry">もう一度試す</button>
       </div>
     </div>
+  </div>
+  <div class="tools">
+    <button id="target">指で動かす：お手本</button>
+    <button id="mirror" disabled>反転</button>
+    <button id="reset">元に戻す</button>
   </div>
   <label class="opacity">濃さ
     <input id="opacity" type="range" min="10" max="80" value="40">
@@ -43,12 +50,13 @@
 <section id="list" class="screen" hidden>
   <header>
     <button id="closeList">カメラに戻る</button>
-    <button id="edit">削除する</button>
+    <button id="delete" hidden>選択中を削除</button>
   </header>
   <label class="add">＋ 写真を追加
     <input id="file" type="file" accept="image/*" multiple>
   </label>
   <p class="note">写真はこのiPhoneの中だけに保存します。外部には送りません。</p>
+  <p id="empty" class="note" hidden>お手本はまだありません。<br>「写真を追加」から、まねしたい写真を選んでください。</p>
   <div id="grid"></div>
   <button id="none">お手本なしで撮る</button>
 </section>
@@ -61,6 +69,6 @@
     <button id="save">保存</button>
   </footer>
 </section>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

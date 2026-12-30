@@ -8,13 +8,22 @@ button, .add { font: inherit; font-size: 15px; color: #fff; background: #222; bo
 button:disabled { opacity: .4; }
 .stage-wrap { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
 #stage { position: relative; overflow: hidden; background: #111;
-  width: min(100cqw, 75cqh); height: min(100cqh, 133.333cqw); }
+  --r: 0.75; touch-action: none; -webkit-touch-callout: none;
+  width: min(100cqw, calc(100cqh * var(--r))); height: min(100cqh, calc(100cqw / var(--r))); }
 #video, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 #video { object-fit: cover; }
 #overlay { object-fit: contain; pointer-events: none; }
-.mirrored { transform: scaleX(-1); }
-#count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 140px; font-weight: 700; text-shadow: 0 0 12px #000; }
+#lines { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(33.333% - .5px), #fff9 0 calc(33.333% + .5px), transparent 0 calc(66.666% - .5px), #fff9 0 calc(66.666% + .5px), transparent 0),
+    linear-gradient(to bottom, transparent calc(33.333% - .5px), #fff9 0 calc(33.333% + .5px), transparent 0 calc(66.666% - .5px), #fff9 0 calc(66.666% + .5px), transparent 0); }
+#count { position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%;
+  background: #000a; display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 700; pointer-events: none; }
+#camera header button, .tools button { flex: 1; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+.tools { display: flex; gap: 8px; }
+.tools button#target { flex: 2; }
+#grid button.selected { outline: 4px solid #ffd60a; outline-offset: -4px; }
+#grid button.selected::after { content: "選択中"; position: absolute; left: 0; right: 0; bottom: 0; background: #ffd60a; color: #000; font-size: 13px; padding: 4px; }
 #error { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; padding: 24px; text-align: center; }
 .opacity { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .opacity input { flex: 1; height: 32px; }
@@ -27,5 +36,4 @@ footer > * { flex: 1; }
 #grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
 #grid button { position: relative; padding: 0; aspect-ratio: 3 / 4; overflow: hidden; }
 #grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#grid .del { position: absolute; left: 0; right: 0; bottom: 0; background: #c00; padding: 8px; }
 #shot { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
